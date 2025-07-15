@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend1-service
+  labels:
+    app: backend1
+spec:
+  selector:
+    app: backend1
+  ports:
+  - protocol: TCP
+    port: 5001 # Puerto del servicio
+    targetPort: 5001 # Puerto del contenedor
+  type: ClusterIP # Solo accesible dentro del clúster
