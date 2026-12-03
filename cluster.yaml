@@ -1,0 +1,28 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: ep3-devops
+  region: us-east-1
+  version: "1.36"
+
+iam:
+  withOIDC: false
+  serviceRoleARN: arn:aws:iam::767397918119:role/LabRole
+
+vpc:
+  nat:
+    gateway: Disable
+
+managedNodeGroups:
+  - name: ep3-nodes
+    instanceType: t3.medium
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 2
+    volumeSize: 20
+    volumeType: gp3
+    privateNetworking: false
+    amiFamily: AmazonLinux2023
+    iam:
+      instanceRoleARN: arn:aws:iam::767397918119:role/LabRole
